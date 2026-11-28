@@ -8,7 +8,7 @@ const userModel = require(`./models/user`) ;
 const postModel = require('./models/post') ;
 const path = require('path') ;
 const cookieParser = require('cookie-parser') ;
-const bcrypt = require('bcrypt') ;
+const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken') ;
 const user = require('./models/user');
 
