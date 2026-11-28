@@ -1,12 +1,16 @@
-const mongoose = require('mongoose') ;
-mongoose.connect(`${process.env.MONGODB_URI}`) ;
+const mongoose = require('mongoose');
 
+const uri = process.env.MONGODB_URI;
 
-const db = mongoose.connection ;
+if (!uri) {
+  console.error('MONGODB_URI is not set');
+} else {
+  mongoose
+    .connect(uri, { serverSelectionTimeoutMS: 8000 })
+    .then(() => console.log('Connected to Database'))
+    .catch((err) => console.error('MongoDB connection error:', err.message));
+}
 
-db.once("open",()=>{
-    console.log("Connected to Database") ;
-})
+const db = mongoose.connection;
 
-
-module.exports = db ;
+module.exports = db;
