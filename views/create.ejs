@@ -3,33 +3,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create new account</title>
-    <link rel="stylesheet" href="/public/css/style.css">
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <title>Create account | Khaatabook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fraunces', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    colors: {
+                        paper: '#f7f4ed',
+                        ink: '#1c2b25',
+                        leaf: { 50: '#eef6f1', 100: '#d6eadd', 600: '#1f7a4d', 700: '#18623e', 800: '#134d32' }
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body>
-    <main class="w-full h-screen bg-zinc-100 font-['Helvetica']">
-          <nav class="flex px-10 justify-between py-5">
-            <h3 class="text-2xl tracking-tight">Khaatabook</h3>
-         </nav>
-        <div class="flex-grow flex justify-center items-center">
-            <div class="w-60 flex flex-col gap-5 my-40">
-                <h2 class="text-4xl font-['Helvetica'] tracking-tight mb-2">Create new account</h2>
-               
-                <form action="/register"  method="post" class="flex flex-col space-y-4">
-                    <input type="email" placeholder="Email" name="email" class="border border-gray-300 p-2 rounded-md focus:ring-indigo-500 focus:border-indigo-500">
-                    <input type="password" placeholder="password" name="password" class="border border-gray-300 p-2 rounded-md focus:ring-indigo-500 focus:border-indigo-500">
-                    <div class="flex justify-start mt-4">
-                        <input type="submit" class="bg-blue-600 px-5 py-2 text-sm tracking-tight text-white rounded-md hover:bg-blue-800 cursor-pointer" value="Create" >
-                    </div>
-                  
-                </form>
+<body class="font-sans bg-paper text-ink antialiased">
+    <main class="min-h-screen grid lg:grid-cols-[1.05fr_1fr]">
+        <aside class="hidden lg:flex flex-col justify-between bg-leaf-800 text-white p-12"
+               style="background-image: repeating-linear-gradient(0deg, transparent 0 31px, rgba(255,255,255,.07) 31px 32px);">
+            <div class="flex items-center gap-2">
+                <i class="ri-book-2-line text-2xl"></i>
+                <span class="font-display text-2xl">Khaatabook</span>
             </div>
-        </div>
+            <div>
+                <h1 class="font-display text-5xl leading-tight">Start your<br>own ledger.</h1>
+                <p class="mt-5 text-leaf-100 max-w-md">Create a free account and begin writing your hisaab in under a minute.</p>
+                <ul class="mt-8 space-y-3 text-sm text-leaf-100">
+                    <li class="flex items-center gap-2"><i class="ri-check-line"></i> No setup, just sign up and write</li>
+                    <li class="flex items-center gap-2"><i class="ri-check-line"></i> Edit or delete entries any time</li>
+                    <li class="flex items-center gap-2"><i class="ri-check-line"></i> Your entries stay private</li>
+                </ul>
+            </div>
+            <p class="text-xs text-leaf-100/70">Khaatabook &middot; your personal ledger</p>
+        </aside>
+
+        <section class="flex items-center justify-center px-6 py-12">
+            <div class="w-full max-w-sm">
+                <div class="lg:hidden flex items-center gap-2 mb-10 text-leaf-800">
+                    <i class="ri-book-2-line text-2xl"></i>
+                    <span class="font-display text-2xl">Khaatabook</span>
+                </div>
+
+                <h2 class="font-display text-3xl font-semibold">Create your account</h2>
+                <p class="mt-2 text-sm text-ink/70">It only takes an email and a password.</p>
+
+                <form action="/register" method="post" class="mt-8 space-y-5">
+                    <div>
+                        <label for="email" class="block text-sm font-medium mb-1.5">Email</label>
+                        <input id="email" type="email" name="email" required autocomplete="email" placeholder="you@example.com"
+                               class="w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-leaf-600 focus:ring-2 focus:ring-leaf-600/20">
+                    </div>
+                    <div>
+                        <label for="password" class="block text-sm font-medium mb-1.5">Password</label>
+                        <div class="relative">
+                            <input id="password" type="password" name="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters"
+                                   class="w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 pr-11 text-sm outline-none transition focus:border-leaf-600 focus:ring-2 focus:ring-leaf-600/20">
+                            <button type="button" data-toggle="password" aria-label="Show password"
+                                    class="absolute inset-y-0 right-0 px-3 text-ink/60 hover:text-ink">
+                                <i class="ri-eye-line"></i>
+                            </button>
+                        </div>
+                        <p class="mt-1.5 text-xs text-ink/60">Use at least 6 characters.</p>
+                    </div>
+                    <button type="submit"
+                            class="w-full rounded-xl bg-leaf-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-leaf-800 focus:outline-none focus:ring-2 focus:ring-leaf-600 focus:ring-offset-2 focus:ring-offset-paper">
+                        Create account
+                    </button>
+                </form>
+
+                <p class="mt-8 text-center text-sm text-ink/70">
+                    Already have an account?
+                    <a href="/" class="font-semibold text-leaf-700 hover:underline">Log in</a>
+                </p>
+            </div>
+        </section>
     </main>
-    
+
+    <script>
+        document.querySelectorAll('[data-toggle]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var input = document.getElementById(btn.dataset.toggle);
+                var show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                btn.querySelector('i').className = show ? 'ri-eye-off-line' : 'ri-eye-line';
+                btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+            });
+        });
+    </script>
 </body>
 </html>
-
-       
